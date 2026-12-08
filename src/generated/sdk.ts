@@ -41,6 +41,11 @@ import * as Operations from './graphql';
 
 
 
+
+
+
+
+
 export type Requester<C = {}> = <R, V>(doc: DocumentNode, vars?: V, options?: C) => Promise<R> | AsyncIterable<R>
 export function getSdk<C>(requester: Requester<C>) {
   return {
@@ -52,6 +57,9 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     GetCurrentAccount(variables?: Operations.GetCurrentAccountQueryVariables, options?: C): Promise<Operations.GetCurrentAccountQuery> {
       return requester<Operations.GetCurrentAccountQuery, Operations.GetCurrentAccountQueryVariables>(Operations.GetCurrentAccountDocument, variables, options) as Promise<Operations.GetCurrentAccountQuery>;
+    },
+    GetCurrentProfile(variables?: Operations.GetCurrentProfileQueryVariables, options?: C): Promise<Operations.GetCurrentProfileQuery> {
+      return requester<Operations.GetCurrentProfileQuery, Operations.GetCurrentProfileQueryVariables>(Operations.GetCurrentProfileDocument, variables, options) as Promise<Operations.GetCurrentProfileQuery>;
     },
     GetDiscussions(variables?: Operations.GetDiscussionsQueryVariables, options?: C): Promise<Operations.GetDiscussionsQuery> {
       return requester<Operations.GetDiscussionsQuery, Operations.GetDiscussionsQueryVariables>(Operations.GetDiscussionsDocument, variables, options) as Promise<Operations.GetDiscussionsQuery>;
@@ -145,6 +153,18 @@ export function getSdk<C>(requester: Requester<C>) {
     },
     ListProfileTags(variables?: Operations.ListProfileTagsQueryVariables, options?: C): Promise<Operations.ListProfileTagsQuery> {
       return requester<Operations.ListProfileTagsQuery, Operations.ListProfileTagsQueryVariables>(Operations.ListProfileTagsDocument, variables, options) as Promise<Operations.ListProfileTagsQuery>;
+    },
+    SearchPosts(variables: Operations.SearchPostsQueryVariables, options?: C): Promise<Operations.SearchPostsQuery> {
+      return requester<Operations.SearchPostsQuery, Operations.SearchPostsQueryVariables>(Operations.SearchPostsDocument, variables, options) as Promise<Operations.SearchPostsQuery>;
+    },
+    SearchProfiles(variables: Operations.SearchProfilesQueryVariables, options?: C): Promise<Operations.SearchProfilesQuery> {
+      return requester<Operations.SearchProfilesQuery, Operations.SearchProfilesQueryVariables>(Operations.SearchProfilesDocument, variables, options) as Promise<Operations.SearchProfilesQuery>;
+    },
+    SearchProfileTags(variables: Operations.SearchProfileTagsQueryVariables, options?: C): Promise<Operations.SearchProfileTagsQuery> {
+      return requester<Operations.SearchProfileTagsQuery, Operations.SearchProfileTagsQueryVariables>(Operations.SearchProfileTagsDocument, variables, options) as Promise<Operations.SearchProfileTagsQuery>;
+    },
+    MediaUpdated(variables: Operations.MediaUpdatedSubscriptionVariables, options?: C): AsyncIterable<Operations.MediaUpdatedSubscription> {
+      return requester<Operations.MediaUpdatedSubscription, Operations.MediaUpdatedSubscriptionVariables>(Operations.MediaUpdatedDocument, variables, options) as AsyncIterable<Operations.MediaUpdatedSubscription>;
     },
     NotificationReceived(variables?: Operations.NotificationReceivedSubscriptionVariables, options?: C): AsyncIterable<Operations.NotificationReceivedSubscription> {
       return requester<Operations.NotificationReceivedSubscription, Operations.NotificationReceivedSubscriptionVariables>(Operations.NotificationReceivedDocument, variables, options) as AsyncIterable<Operations.NotificationReceivedSubscription>;
